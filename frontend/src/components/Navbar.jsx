@@ -101,9 +101,9 @@ function Navbar() {
               <strong>{business.phone}</strong>
             </span>
           </a>
-          <a href="#book" className="btn navbar-btn">
-            <Icon name="calendar" size={18} />
-            <span>Book Now</span>
+          <a href={business.phoneHref} className="btn navbar-btn">
+            <Icon name="phone" size={18} />
+            <span>Call Now</span>
           </a>
           <button
             className={`navbar-toggle ${open ? 'active' : ''}`}
@@ -155,8 +155,8 @@ function Navbar() {
               <Icon name="whatsapp" size={18} /> WhatsApp
             </a>
           </div>
-          <a href="#book" className="btn btn-block" onClick={close}>
-            <Icon name="calendar" size={18} /> Book a Service
+          <a href={business.phoneHref} className="btn btn-block" onClick={close}>
+            <Icon name="phone" size={18} /> Call Now
           </a>
         </div>
       </aside>

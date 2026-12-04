@@ -11,7 +11,7 @@ function OfferBanner() {
       <div className="container offer-inner">
         <p>
           <strong>🔥 Offer:</strong> {business.offer}{' '}
-          <a href="#book">Book now →</a>
+          <a href={business.phoneHref}>Call now →</a>
         </p>
         <button className="offer-close" aria-label="Close offer" onClick={() => setVisible(false)}>
           <Icon name="close" size={18} />

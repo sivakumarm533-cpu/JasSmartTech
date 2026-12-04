@@ -20,14 +20,14 @@ import Footer from './components/Footer'
 import FloatingButtons from './components/FloatingButtons'
 import Toast from './components/Toast'
 import useReveal from './hooks/useReveal'
+import { business } from './data/siteData'
 
 function App() {
   const [toast, setToast] = useState('')
   useReveal()
 
-  // Scroll to the booking section when a service action is selected.
-  const handleBook = () => {
-    document.getElementById('book')?.scrollIntoView({ behavior: 'smooth' })
+  const handleCall = () => {
+    window.location.href = business.phoneHref
   }
 
   const closeToast = useCallback(() => setToast(''), [])
@@ -38,13 +38,13 @@ function App() {
       <TopBar />
       <Navbar />
       <main>
-        <Hero onBook={handleBook} />
-        <Services onBook={handleBook} />
+        <Hero />
+        <Services onBook={handleCall} />
         <Brands />
         <WhyUs />
         <HowItWorks />
-        {/* <Pricing onBook={handleBook} /> */}
-        {/* <BookingForm preset={preset} onSuccess={setToast} /> */}
+        {/* <Pricing onBook={handleCall} /> */}
+        {/* <BookingForm preset={null} onSuccess={setToast} /> */}
         <Testimonials />
         <ServiceAreas />
         <FAQ />

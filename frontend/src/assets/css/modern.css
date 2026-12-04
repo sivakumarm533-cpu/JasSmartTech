@@ -296,11 +296,11 @@ html {
 .hero-avatars span:nth-child(3) { background: linear-gradient(135deg, #22c55e, #0d9488); }
 
 .hero-quick {
-  border: 1px solid rgba(15, 23, 42, 0.06);
-  border-radius: 999px;
-  background-color: rgba(255, 255, 255, 0.85);
-  backdrop-filter: blur(14px);
-  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04), 0 24px 60px rgba(var(--primary-rgb), 0.18);
+  width: fit-content;
+  max-width: 100%;
+  padding: 0;
+  background: transparent;
+  box-shadow: none;
 }
 
 .hero-quick-toggle {
@@ -653,18 +653,70 @@ a.contact-card:hover {
 
 /* ---------- Footer ---------- */
 .footer {
+  isolation: isolate;
   background:
-    radial-gradient(60% 40% at 50% 0%, rgba(var(--primary-rgb), 0.18), transparent 70%),
-    var(--color-dark);
+    radial-gradient(60% 55% at 8% 0%, rgba(67, 97, 238, 0.24), transparent 70%),
+    radial-gradient(55% 60% at 92% 18%, rgba(109, 74, 255, 0.22), transparent 72%),
+    linear-gradient(135deg, #111536 0%, #1b1648 54%, #111126 100%);
+  color: #b8c0df;
+}
+
+.footer::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: -20% -15% 18%;
+  pointer-events: none;
+  opacity: 0.28;
+  background:
+    repeating-conic-gradient(
+      from 198deg at 50% -8%,
+      transparent 0deg 8deg,
+      rgba(188, 218, 255, 0.12) 9deg 11deg,
+      transparent 12deg 22deg
+    ),
+    radial-gradient(ellipse at 50% 0%, rgba(120, 184, 255, 0.18), transparent 65%);
+  background-size: 140% 130%;
+  background-position: 50% 0;
+  filter: blur(18px);
+  mask-image: linear-gradient(to bottom, #000 0%, rgba(0, 0, 0, 0.75) 42%, transparent 100%);
+  animation: footer-underwater-rays 30s ease-in-out infinite alternate;
+}
+
+@keyframes footer-underwater-rays {
+  0% {
+    transform: translate3d(-1%, 0, 0) rotate(-1deg) scale(1);
+    background-position: 42% 0, 50% 0;
+    opacity: 0.2;
+  }
+  100% {
+    transform: translate3d(1%, 1%, 0) rotate(1deg) scale(1.04);
+    background-position: 58% 8%, 48% 0;
+    opacity: 0.34;
+  }
+}
+
+.footer > .container,
+.footer-wordmark,
+.footer-bottom {
+  position: relative;
+  z-index: 1;
 }
 
 .footer::before {
   height: 1px;
+  z-index: 2;
   background: linear-gradient(90deg, transparent, rgba(var(--primary-rgb), 0.8), rgba(168, 85, 247, 0.8), transparent);
 }
 
 .footer-contact-item {
   border-radius: 20px;
+  background-color: rgba(255, 255, 255, 0.055);
+  border-color: rgba(184, 192, 223, 0.12);
+}
+
+.footer .logo-text small {
+  color: #a6afd1;
 }
 
 .footer-contact-icon,
@@ -675,6 +727,13 @@ a.contact-card:hover {
 
 .footer h4::after {
   background: var(--gradient-accent);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .footer::after {
+    animation: none;
+    opacity: 0.24;
+  }
 }
 
 /* ---------- Floating + toast ---------- */

@@ -23,7 +23,9 @@ function Contact() {
             <a href={business.phoneHref} className="btn btn-light">
               <Icon name="phone" size={18} /> {business.phone}
             </a>
-            <a href="#book" className="btn btn-ghost">Book Online</a>
+            <a href={business.phoneHref} className="btn btn-ghost">
+              <Icon name="phone" size={18} /> Call Now
+            </a>
           </div>
         </div>
 

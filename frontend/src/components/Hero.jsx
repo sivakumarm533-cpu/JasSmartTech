@@ -1,4 +1,3 @@
-import { useState } from 'react'
 import Icon from './Icon'
 import { business } from '../data/siteData'
 
@@ -8,15 +7,7 @@ const trust = [
   { icon: 'rupee', title: 'Pay after', text: 'service' },
 ]
 
-function Hero({ onBook }) {
-  const [appliance, setAppliance] = useState('AC')
-  const [pincode, setPincode] = useState('')
-
-  const quickBook = (e) => {
-    e.preventDefault()
-    onBook(appliance, '', { pincode: pincode.replace(/\D/g, '').slice(0, 6) })
-  }
-
+function Hero() {
   return (
     <section className="hero" id="home">
       <div className="hero-shape hero-shape-1" aria-hidden="true" />
@@ -39,43 +30,18 @@ function Hero({ onBook }) {
             Fast <span className="hero-highlight">Washing Machine & AC</span> Repair at Your Doorstep
           </h1>
           <p className="hero-text">
-            Certified technicians, genuine spare parts and upfront pricing. Book in 60 seconds and get your
-            appliance fixed today.
+            Certified technicians, genuine spare parts and upfront pricing. Call us to get your appliance
+            fixed today.
           </p>
 
-          <form className="hero-quick" onSubmit={quickBook}>
-            <div className="hero-quick-toggle" role="radiogroup" aria-label="Appliance">
-              {['AC', 'Washing Machine'].map((a) => (
-                <button
-                  type="button"
-                  key={a}
-                  role="radio"
-                  aria-checked={appliance === a}
-                  className={appliance === a ? 'active' : ''}
-                  onClick={() => setAppliance(a)}
-                >
-                  <Icon name={a === 'AC' ? 'ac' : 'washer'} size={18} />
-                  {a === 'AC' ? 'AC' : 'Washer'}
-                </button>
-              ))}
-            </div>
-            <label className="hero-quick-pin">
-              <Icon name="pin" size={18} />
-              <input
-                type="text"
-                inputMode="numeric"
-                maxLength={6}
-                placeholder="Your pincode"
-                aria-label="Pincode"
-                value={pincode}
-                onChange={(e) => setPincode(e.target.value)}
-              />
-            </label>
-            <button type="submit" className="btn">Book Service</button>
-          </form>
+          <div className="hero-quick">
+            <a href={business.phoneHref} className="btn">
+              <Icon name="phone" size={18} /> Call Now
+            </a>
+          </div>
 
           <div className="hero-call">
-            or call us at{' '}
+            Prefer to speak directly?{' '}
             <a href={business.phoneHref}>
               <Icon name="phone" size={16} /> {business.phone}
             </a>
