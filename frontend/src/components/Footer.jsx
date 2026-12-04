@@ -6,8 +6,8 @@ const quickLinks = [
   { label: 'Home', href: '#home' },
   { label: 'Services', href: '#services' },
   { label: 'About Us', href: '#about' },
-  { label: 'Pricing', href: '#pricing' },
-  { label: 'Book Service', href: '#book' },
+  // { label: 'Pricing', href: '#pricing' },
+  // { label: 'Book Service', href: '#book' },
   { label: 'FAQ', href: '#faq' },
   { label: 'Contact', href: '#contact' },
 ]

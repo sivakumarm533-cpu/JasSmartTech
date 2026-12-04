@@ -1,0 +1,44 @@
+// =====================================================================
+// Site content lives in src/content/*.json and is edited through Decap CMS at /admin/.
+// You can also edit those JSON files by hand. Components keep importing from here.
+// =====================================================================
+import businessData from '../content/business.json'
+import servicesData from '../content/services.json'
+import brandsData from '../content/brands.json'
+import whyUsData from '../content/why-us.json'
+import stepsData from '../content/steps.json'
+import plansData from '../content/plans.json'
+import testimonialsData from '../content/testimonials.json'
+import areasData from '../content/areas.json'
+import faqsData from '../content/faqs.json'
+import slotsData from '../content/time-slots.json'
+
+const digits = (s = '') => String(s).replace(/\D/g, '')
+
+export const business = {
+  ...businessData,
+  phoneHref: `tel:+${digits(businessData.phone)}`,
+  whatsapp: digits(businessData.whatsapp), // country code + number, digits only
+}
+
+export const whatsappLink = (text = 'Hi, I would like to book a service.') =>
+  `https://wa.me/${business.whatsapp}?text=${encodeURIComponent(text)}`
+
+export const services = {
+  ac: servicesData.ac || [],
+  washing: servicesData.washing || [],
+}
+
+// Brand logos live in src/assets/images/brands/<slug>.svg|png|webp|jpg
+// (slug = name in lowercase, no spaces: "Blue Star" -> bluestar.png).
+// Brands without a file show as a text wordmark tinted with `color`.
+// `symbol: true` means the logo is an icon only, so the name is shown beside it.
+export const brands = brandsData.items || []
+
+export const whyUs = whyUsData.items || []
+export const steps = stepsData.items || []
+export const amcPlans = plansData.items || []
+export const testimonials = testimonialsData.items || []
+export const serviceAreas = areasData.items || []
+export const faqs = faqsData.items || []
+export const timeSlots = slotsData.items || []

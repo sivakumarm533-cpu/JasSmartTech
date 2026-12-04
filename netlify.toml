@@ -1,0 +1,12 @@
+# Netlify builds the site from frontend/ and serves Decap CMS at /admin/
+[build]
+  base = "frontend"
+  command = "npm run build"
+  publish = "dist"
+
+# /admin (no slash) -> the CMS
+[[redirects]]
+  from = "/admin"
+  to = "/admin/"
+  status = 301
+  force = true

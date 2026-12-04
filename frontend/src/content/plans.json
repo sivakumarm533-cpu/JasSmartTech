@@ -1,0 +1,45 @@
+{
+  "items": [
+    {
+      "popular": false,
+      "name": "Basic",
+      "price": 1499,
+      "period": "/year",
+      "desc": "1 AC or 1 washing machine",
+      "features": [
+        "2 preventive services",
+        "Free visiting charges",
+        "10% off on spare parts",
+        "Priority booking"
+      ]
+    },
+    {
+      "popular": true,
+      "name": "Standard",
+      "price": 2799,
+      "period": "/year",
+      "desc": "Up to 2 appliances",
+      "features": [
+        "3 preventive services each",
+        "Free visiting charges",
+        "15% off on spare parts",
+        "Same-day priority support",
+        "1 free gas top-up check"
+      ]
+    },
+    {
+      "popular": false,
+      "name": "Premium",
+      "price": 4999,
+      "period": "/year",
+      "desc": "Up to 4 appliances",
+      "features": [
+        "4 preventive services each",
+        "Unlimited breakdown visits",
+        "20% off on spare parts",
+        "Dedicated technician",
+        "Free deep cleaning once"
+      ]
+    }
+  ]
+}

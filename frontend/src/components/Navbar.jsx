@@ -7,7 +7,7 @@ const links = [
   { label: 'Home', href: '#home', icon: 'home' },
   { label: 'Services', href: '#services', icon: 'grid' },
   { label: 'About', href: '#about', icon: 'info' },
-  { label: 'Pricing', href: '#pricing', icon: 'tag' },
+  // { label: 'Pricing', href: '#pricing', icon: 'tag' },
   { label: 'FAQ', href: '#faq', icon: 'help' },
   { label: 'Contact', href: '#contact', icon: 'phone' },
 ]

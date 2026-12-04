@@ -1,0 +1,64 @@
+{
+  "items": [
+    {
+      "symbol": false,
+      "name": "LG",
+      "color": "#A50034"
+    },
+    {
+      "symbol": false,
+      "name": "Samsung",
+      "color": "#1428A0"
+    },
+    {
+      "symbol": false,
+      "name": "Whirlpool",
+      "color": "#000000"
+    },
+    {
+      "symbol": false,
+      "name": "IFB",
+      "color": "#E31E24"
+    },
+    {
+      "symbol": false,
+      "name": "Voltas",
+      "color": "#0A3D8F"
+    },
+    {
+      "symbol": false,
+      "name": "Daikin",
+      "color": "#0097E0"
+    },
+    {
+      "symbol": true,
+      "name": "Bosch",
+      "color": "#EA0016"
+    },
+    {
+      "symbol": false,
+      "name": "Blue Star",
+      "color": "#0055A5"
+    },
+    {
+      "symbol": false,
+      "name": "Godrej",
+      "color": "#6A1B9A"
+    },
+    {
+      "symbol": false,
+      "name": "Panasonic",
+      "color": "#0049AB"
+    },
+    {
+      "symbol": false,
+      "name": "Hitachi",
+      "color": "#E60027"
+    },
+    {
+      "symbol": false,
+      "name": "Carrier",
+      "color": "#0033A0"
+    }
+  ]
+}

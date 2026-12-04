@@ -1,0 +1,28 @@
+{
+  "items": [
+    {
+      "q": "How long does an AC service take?",
+      "a": "A general service takes about 45–60 minutes per unit. Deep cleaning or gas refill can take 1.5–2 hours."
+    },
+    {
+      "q": "Do you give a warranty?",
+      "a": "Yes. All repairs come with a 30-day service warranty, and replaced spare parts carry the manufacturer warranty where applicable."
+    },
+    {
+      "q": "What are the visiting charges?",
+      "a": "Visiting and inspection is ₹199. It is waived if you go ahead with the repair or service."
+    },
+    {
+      "q": "Which brands do you service?",
+      "a": "We service all major brands including LG, Samsung, Whirlpool, IFB, Voltas, Daikin, Bosch, Blue Star and more."
+    },
+    {
+      "q": "How do I pay?",
+      "a": "You pay only after the work is done — cash, UPI or card are all accepted. You get a digital invoice."
+    },
+    {
+      "q": "Can I reschedule my booking?",
+      "a": "Yes, just call or WhatsApp us at least 2 hours before your slot and we will move it free of charge."
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "items": [
+    {
+      "name": "Priya R.",
+      "area": "Anna Nagar",
+      "rating": 5,
+      "text": "Technician came within 3 hours and fixed my LG washing machine drain issue. Very polite and the price was exactly as quoted."
+    },
+    {
+      "name": "Karthik S.",
+      "area": "Velachery",
+      "rating": 5,
+      "text": "Got deep cleaning done for 2 split ACs. Cooling is like new again. Booking on WhatsApp was super easy."
+    },
+    {
+      "name": "Meena V.",
+      "area": "T. Nagar",
+      "rating": 4,
+      "text": "PCB of my front-load machine was replaced with a genuine part and they gave warranty too. Recommended."
+    },
+    {
+      "name": "Arun K.",
+      "area": "Tambaram",
+      "rating": 5,
+      "text": "Took the AMC plan for home and office. Services are on time and they remind us before every visit."
+    }
+  ]
+}

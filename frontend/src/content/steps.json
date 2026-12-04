@@ -1,0 +1,20 @@
+{
+  "items": [
+    {
+      "title": "Book Online",
+      "desc": "Fill the form, call or WhatsApp us in under a minute."
+    },
+    {
+      "title": "Technician Visits",
+      "desc": "A verified expert arrives at your chosen time slot."
+    },
+    {
+      "title": "Problem Fixed",
+      "desc": "Diagnosis, upfront quote and repair on the spot."
+    },
+    {
+      "title": "Pay After Service",
+      "desc": "Pay by cash or UPI only once you are satisfied."
+    }
+  ]
+}

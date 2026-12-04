@@ -1,0 +1,78 @@
+{
+  "ac": [
+    {
+      "icon": "install",
+      "title": "AC Installation",
+      "desc": "Split & window AC installation with proper copper piping and stand fitting.",
+      "price": 1499
+    },
+    {
+      "icon": "uninstall",
+      "title": "AC Uninstallation",
+      "desc": "Safe removal with gas pump-down so you can reinstall without loss.",
+      "price": 699
+    },
+    {
+      "icon": "service",
+      "title": "General Service",
+      "desc": "Filter, coil and drain cleaning with jet pump for better cooling.",
+      "price": 499
+    },
+    {
+      "icon": "gas",
+      "title": "Gas Refill",
+      "desc": "Leak check and complete refrigerant top-up (R22 / R32 / R410A).",
+      "price": 2499
+    },
+    {
+      "icon": "repair",
+      "title": "AC Repair",
+      "desc": "Not cooling, noise, water leakage, PCB or compressor issues fixed.",
+      "price": 399
+    },
+    {
+      "icon": "clean",
+      "title": "Deep Cleaning",
+      "desc": "Foam + jet wash of indoor and outdoor units for like-new airflow.",
+      "price": 899
+    }
+  ],
+  "washing": [
+    {
+      "icon": "repair",
+      "title": "Washing Machine Repair",
+      "desc": "Not spinning, not draining, error codes, door lock issues and more.",
+      "price": 349
+    },
+    {
+      "icon": "install",
+      "title": "Installation",
+      "desc": "Inlet, outlet and leveling setup for new or relocated machines.",
+      "price": 499
+    },
+    {
+      "icon": "clean",
+      "title": "Drum Cleaning",
+      "desc": "Descaling and anti-bacterial drum clean to remove odour and residue.",
+      "price": 599
+    },
+    {
+      "icon": "chip",
+      "title": "Motor / PCB Repair",
+      "desc": "Diagnosis and repair or replacement of motor and control boards.",
+      "price": 899
+    },
+    {
+      "icon": "topload",
+      "title": "Top-Load Service",
+      "desc": "Complete service for fully and semi-automatic top loaders.",
+      "price": 449
+    },
+    {
+      "icon": "frontload",
+      "title": "Front-Load Service",
+      "desc": "Gasket, filter, drum and drain service for front loaders.",
+      "price": 549
+    }
+  ]
+}

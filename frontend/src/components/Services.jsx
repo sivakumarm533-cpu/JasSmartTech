@@ -51,14 +51,14 @@ function Services({ onBook }) {
               </span>
               <h3>{s.title}</h3>
               <p>{s.desc}</p>
-              <span className="service-card-foot">
+              {/* <span className="service-card-foot">
                 <span className="price">
                   Starts at <strong>₹{s.price}</strong>
                 </span>
                 <button type="button" className="service-arrow" aria-label={`Book ${s.title}`}>
                   <Icon name="chevron" size={20} />
                 </button>
-              </span>
+              </span> */}
             </article>
           ))}
         </div>

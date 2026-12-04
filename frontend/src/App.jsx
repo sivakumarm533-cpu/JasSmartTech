@@ -46,8 +46,8 @@ function App() {
         <Brands />
         <WhyUs />
         <HowItWorks />
-        <Pricing onBook={handleBook} />
-        <BookingForm preset={preset} onSuccess={setToast} />
+        {/* <Pricing onBook={handleBook} /> */}
+        {/* <BookingForm preset={preset} onSuccess={setToast} /> */}
         <Testimonials />
         <ServiceAreas />
         <FAQ />

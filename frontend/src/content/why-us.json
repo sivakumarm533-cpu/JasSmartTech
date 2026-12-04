@@ -1,0 +1,29 @@
+{
+  "items": [
+    {
+      "icon": "badge",
+      "title": "Certified Technicians",
+      "desc": "Trained, background-verified experts with years of experience."
+    },
+    {
+      "icon": "clock",
+      "title": "Same-Day Service",
+      "desc": "Book before 2 PM and get a technician at your door the same day."
+    },
+    {
+      "icon": "part",
+      "title": "Genuine Spare Parts",
+      "desc": "Only original or OEM-grade parts with proper invoices."
+    },
+    {
+      "icon": "shield",
+      "title": "30-Day Warranty",
+      "desc": "Every repair is covered. If the issue returns, we fix it free."
+    },
+    {
+      "icon": "rupee",
+      "title": "Transparent Pricing",
+      "desc": "Fixed rate card, quote before work starts — no hidden charges."
+    }
+  ]
+}
