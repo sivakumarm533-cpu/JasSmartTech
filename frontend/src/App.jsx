@@ -12,7 +12,6 @@ import Brands from './components/Brands'
 import WhyUs from './components/WhyUs'
 import HowItWorks from './components/HowItWorks'
 // import Pricing from './components/Pricing'
-import BookingForm from './components/BookingForm'
 import Testimonials from './components/Testimonials'
 import ServiceAreas from './components/ServiceAreas'
 import FAQ from './components/FAQ'
@@ -23,13 +22,11 @@ import Toast from './components/Toast'
 import useReveal from './hooks/useReveal'
 
 function App() {
-  const [preset, setPreset] = useState(null)
   const [toast, setToast] = useState('')
   useReveal()
 
-  // Prefill the booking form from any "Book" button and scroll to it.
-  const handleBook = (appliance, service, extra = {}) => {
-    setPreset({ appliance, service, ...extra })
+  // Scroll to the booking section when a service action is selected.
+  const handleBook = () => {
     document.getElementById('book')?.scrollIntoView({ behavior: 'smooth' })
   }
 
