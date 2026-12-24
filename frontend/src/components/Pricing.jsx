@@ -4,7 +4,8 @@ import { services, amcPlans } from '../data/siteData'
 const rateCard = [
   ...services.ac.map((s) => ({ ...s, appliance: 'AC' })),
   ...services.washing.map((s) => ({ ...s, appliance: 'Washing Machine' })),
-]
+  ...services.fridge.map((s) => ({ ...s, appliance: 'Fridge' })),
+].filter((s) => s.price)
 
 function Pricing({ onBook }) {
   return (

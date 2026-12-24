@@ -27,6 +27,7 @@ export const whatsappLink = (text = 'Hi, I would like to book a service.') =>
 export const services = {
   ac: servicesData.ac || [],
   washing: servicesData.washing || [],
+  fridge: servicesData.fridge || [],
 }
 
 // Brand logos live in src/assets/images/brands/<slug>.svg|png|webp|jpg

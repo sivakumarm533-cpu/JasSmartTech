@@ -74,5 +74,37 @@
       "desc": "Gasket, filter, drum and drain service for front loaders.",
       "price": 549
     }
+  ],
+  "fridge": [
+    {
+      "icon": "repair",
+      "title": "Fridge Repair",
+      "desc": "Not cooling, making noise or not starting? We find the fault and fix it."
+    },
+    {
+      "icon": "gas",
+      "title": "Fridge Gas Refill",
+      "desc": "Leak check and refrigerant refill to bring the cooling back."
+    },
+    {
+      "icon": "chip",
+      "title": "Compressor / PCB Repair",
+      "desc": "Compressor, relay and control board diagnosis, repair or replacement."
+    },
+    {
+      "icon": "snow",
+      "title": "Defrost & Ice Build-up",
+      "desc": "Heater, sensor and timer checks when ice keeps forming."
+    },
+    {
+      "icon": "fridge",
+      "title": "Door Seal & Thermostat",
+      "desc": "Worn gaskets, loose doors and temperature control problems."
+    },
+    {
+      "icon": "clean",
+      "title": "Fridge Maintenance",
+      "desc": "Coil cleaning, drain clearing and a general check-up."
+    }
   ]
 }

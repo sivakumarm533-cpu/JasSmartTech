@@ -24,11 +24,13 @@ function FloatingButtons() {
       >
         <Icon name="chevron" size={22} />
       </a>
-      <a className="float-btn float-call" href={business.phoneHref} aria-label="Call us">
-        <Icon name="phone" size={24} />
+      <a className="float-btn float-call" href={business.phoneHref} aria-label="Call Now">
+        <Icon name="phone" size={22} />
+        <span>Call Now</span>
       </a>
-      <a className="float-btn float-whatsapp" href={whatsappLink()} target="_blank" rel="noreferrer" aria-label="Chat on WhatsApp">
-        <Icon name="whatsapp" size={28} />
+      <a className="float-btn float-whatsapp" href={whatsappLink()} target="_blank" rel="noreferrer" aria-label="Book on WhatsApp">
+        <Icon name="whatsapp" size={26} />
+        <span>Book on WhatsApp</span>
       </a>
     </div>
   )

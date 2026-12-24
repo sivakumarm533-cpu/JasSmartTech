@@ -24,6 +24,8 @@ const paths = {
   topload: <><rect x="4" y="2" width="16" height="20" rx="2" /><path d="M4 7h16" /><circle cx="12" cy="14" r="4" /></>,
   frontload: <><rect x="4" y="2" width="16" height="20" rx="2" /><circle cx="12" cy="13" r="5" /><circle cx="12" cy="13" r="2" /><path d="M7 5h2" /></>,
   ac: <><rect x="2" y="4" width="20" height="9" rx="2" /><path d="M6 10h12M7 17l-1 3M12 17v3M17 17l1 3" /></>,
+  fridge: <><rect x="5" y="2" width="14" height="19" rx="2" /><path d="M5 9h14M9 5v1.5M9 12v3M7 21v1M17 21v1" /></>,
+  snow: <path d="M12 2v20M3.3 7l17.4 10M3.3 17 20.7 7M9 4l3 3 3-3M9 20l3-3 3 3" />,
   washer: <><rect x="4" y="2" width="16" height="20" rx="2" /><circle cx="12" cy="13" r="5" /><path d="M7 5h2M13 5h4" /></>,
   badge: <><circle cx="12" cy="8" r="6" /><path d="M15.5 13 17 22l-5-3-5 3 1.5-9" /></>,
   part: <><path d="M12 2 2 7l10 5 10-5-10-5z" /><path d="m2 17 10 5 10-5M2 12l10 5 10-5" /></>,

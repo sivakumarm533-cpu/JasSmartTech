@@ -5,7 +5,6 @@
 
    Breakpoints
      ≥ 1600px  wide screen
-     ≥ 1100px  large desktop
      992–1199  small laptop
      ≤ 1024px  laptop / small desktop
      ≤ 991px   tablet
@@ -19,17 +18,18 @@
 @media (min-width: 1600px) {
   /* basic settings: use more of big monitors */
   :root {
-    --container-width: 1320px;
-  }
-
-  .section {
-    padding: 100px 0;
+    --container-width: 1352px;
+    --section-space: 100px;
   }
 }
 /* ======================= WIDE SCREEN (≥ 1600px) END ====================== */
 
 /* ======================= SMALL LAPTOP (992px – 1199px) START ====================== */
 @media (min-width: 992px) and (max-width: 1199px) {
+  :root {
+    --side-space: 24px;
+  }
+
   /* navbar: phone shown as icon only to make room for the links */
   .navbar-call-text {
     display: none;
@@ -50,15 +50,6 @@
   }
 }
 /* ======================= SMALL LAPTOP (992px – 1199px) END ====================== */
-
-/* ======================= LARGE DESKTOP (≥ 1100px) START ====================== */
-@media (min-width: 1100px) {
-  /* testimonials */
-  .testimonial:nth-child(even) {
-    margin-top: 40px;
-  }
-}
-/* ======================= LARGE DESKTOP (≥ 1100px) END ====================== */
 
 /* ======================= DESKTOP & TABLET (≥ 769px) START ====================== */
 @media (min-width: 769px) {
@@ -109,12 +100,10 @@
   }
 
   /* global */
-  .section {
-    padding: 64px 0;
-  }
-
-  .section-head {
-    margin-bottom: 36px;
+  :root {
+    --section-space: 64px;
+    --side-space: 24px;
+    --head-space: 32px;
   }
 
   /* booking form */
@@ -134,7 +123,7 @@
 
   /* hero */
   .hero {
-    padding: 48px 0 64px;
+    padding: 48px 0 calc(var(--section-space) / 2);
   }
 
   .hero-inner {
@@ -227,21 +216,6 @@
 
 /* ======================= SMALL TABLET / LARGE PHONE (≤ 768px) START ====================== */
 @media (max-width: 768px) {
-  /* global */
-  .section-head {
-    margin-bottom: 32px;
-  }
-
-  /* offer banner */
-  .offer-banner {
-    font-size: 0.8rem;
-  }
-
-  .offer-inner {
-    min-height: 36px;
-    padding-block: 6px;
-  }
-
   /* brands */
   .brands {
     padding: 28px 0;
@@ -276,11 +250,6 @@
 
   .toast {
     bottom: 84px;
-  }
-
-  /* basic settings */
-  .section {
-    padding: 56px 0;
   }
 
   /* top bar */
@@ -345,8 +314,8 @@
     display: flex;
     gap: 16px;
     max-width: none;
-    margin: 0 -16px;
-    padding: 18px 16px 12px;
+    margin: 0 calc(var(--side-space) * -1);
+    padding: 18px var(--side-space) 12px;
     overflow-x: auto;
     scroll-snap-type: x mandatory;
     scrollbar-width: none;
@@ -479,10 +448,6 @@
     padding: 12px 18px;
   }
 
-  .hero-highlight {
-    white-space: normal;
-  }
-
   .hero-visual {
     height: 330px;
   }
@@ -494,11 +459,6 @@
 
   .hero-float {
     padding: 8px 12px;
-  }
-
-  .hero-float-1 {
-    left: -4px;
-    top: 120px;
   }
 
   .hero-float-3 {
@@ -583,17 +543,11 @@
     font-size: 0.9rem;
   }
 
-  .service-card-foot {
+  .service-actions {
     grid-column: 1 / -1;
     margin-top: 14px;
   }
 
-  .service-card .price strong {
-    display: inline;
-    font-size: 1.15rem;
-  }
-
-  .service-num,
   .tab svg {
     display: none;
   }
@@ -835,8 +789,17 @@
 
 @media (max-width: 576px) {
   /* section rhythm */
-  .section {
-    padding: 52px 0;
+  :root {
+    --section-space: 52px;
+    --side-space: 16px;
+    --head-space: 28px;
+    /* cards sit only 12px apart on phones, so shadows are shorter */
+    --shadow: 0 1px 2px rgba(6, 33, 63, 0.05), 0 2px 6px rgba(6, 33, 63, 0.06);
+    --shadow-panel: 0 10px 20px -8px rgba(6, 33, 63, 0.3);
+  }
+
+  .hero-trust-icon {
+    box-shadow: none;
   }
 
   .section-head h2,
@@ -858,8 +821,8 @@
   .testimonial-grid {
     display: flex;
     gap: 14px;
-    margin: 0 -16px;
-    padding: 4px 16px 16px;
+    margin: 0 calc(var(--side-space) * -1);
+    padding: 4px var(--side-space) 16px;
     overflow-x: auto;
     scroll-snap-type: x mandatory;
     scrollbar-width: none;
@@ -963,6 +926,104 @@
   }
 }
 /* ======================= MODERN MOBILE POLISH END ====================== */
+
+/* ======================= PHONE ACTION BAR START ======================
+   On phones the floating Call / WhatsApp circles become one bar along the
+   bottom, so they no longer cover the buttons on the service cards.
+========================================================================= */
+@media (max-width: 768px) {
+  .floating-buttons {
+    inset: auto 0 0;
+    display: grid;
+    grid-template-columns: 1fr 1.5fr;
+    gap: 10px;
+    padding: 10px 14px calc(10px + env(safe-area-inset-bottom));
+    border-top: 1px solid var(--color-border);
+    background-color: #fff;
+  }
+
+  .float-call,
+  .float-whatsapp {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    width: auto;
+    height: 50px;
+    border-radius: 14px;
+    box-shadow: none;
+    font-weight: 700;
+    animation: none;
+  }
+
+  .float-call {
+    background: #ff9a3d;
+    color: var(--color-dark);
+  }
+
+  .float-whatsapp {
+    background: var(--color-whatsapp);
+  }
+
+  .float-call:hover,
+  .float-whatsapp:hover {
+    transform: none;
+  }
+
+  .float-btn span {
+    display: inline;
+  }
+
+  .float-top {
+    position: absolute;
+    right: 14px;
+    bottom: calc(100% + 12px);
+    width: 44px;
+    height: 44px;
+  }
+
+  .toast {
+    bottom: calc(90px + env(safe-area-inset-bottom));
+  }
+
+  .footer-bottom {
+    padding-bottom: calc(92px + env(safe-area-inset-bottom));
+  }
+
+  .footer-bottom-inner {
+    padding-right: var(--side-space);
+  }
+}
+
+@media (max-width: 576px) {
+  .hero {
+    padding-top: 28px;
+  }
+
+  .hero-quick {
+    width: 100%;
+    gap: 10px;
+    margin-top: 24px;
+  }
+
+  .hero-quick .btn {
+    flex: 1 1 auto;
+    padding: 13px 12px;
+  }
+}
+@media (max-width: 360px) {
+  .float-btn span {
+    font-size: 0.85rem;
+    white-space: nowrap;
+  }
+
+  .float-call svg,
+  .float-whatsapp svg {
+    width: 20px;
+    height: 20px;
+  }
+}
+/* ======================= PHONE ACTION BAR END ====================== */
 
 /* ======================= REDUCED MOTION START ====================== */
 @media (prefers-reduced-motion: reduce) {

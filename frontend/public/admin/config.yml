@@ -35,11 +35,10 @@ collections:
             hint: 'Country code + number, e.g. 919876543210'
             pattern: ['^\+?[0-9 ]{10,15}$', 'Digits only, with country code']
           - { label: 'Email', name: email, widget: string }
-          - { label: 'Address', name: address, widget: text }
+          - { label: 'Address', name: address, widget: text, required: false, hint: 'Leave empty to hide the address card' }
           - { label: 'Short location (top bar)', name: location, widget: string }
           - { label: 'Google Maps link', name: mapLink, widget: string }
           - { label: 'Working hours', name: hours, widget: string }
-          - { label: 'Offer banner text', name: offer, widget: string, required: false }
 
       - name: services
         label: Services & prices
@@ -66,6 +65,8 @@ collections:
                   - { label: 'Front-load washer', value: frontload }
                   - { label: 'AC', value: ac }
                   - { label: 'Washer', value: washer }
+                  - { label: 'Fridge', value: fridge }
+                  - { label: 'Snowflake', value: snow }
                   - { label: 'Badge', value: badge }
                   - { label: 'Parts', value: part }
                   - { label: 'Shield', value: shield }
@@ -80,8 +81,9 @@ collections:
                   - { label: 'Info', value: info }
               - { label: 'Title', name: title, widget: string }
               - { label: 'Description', name: desc, widget: text }
-              - { label: 'Starting price (₹)', name: price, widget: number, value_type: int, min: 0 }
+              - { label: 'Starting price (₹)', name: price, widget: number, value_type: int, min: 0, required: false }
           - { label: 'Washing machine services', name: washing, widget: list, summary: '{{fields.title}} — ₹{{fields.price}}', fields: *service_fields }
+          - { label: 'Fridge services', name: fridge, widget: list, summary: '{{fields.title}}', fields: *service_fields }
 
       - name: plans
         label: AMC plans

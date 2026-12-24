@@ -3,7 +3,6 @@ import './App.css'
 import './assets/css/component.css'
 import './assets/css/modern.css'
 import './assets/css/responsive.css' // must stay last: media queries override base styles
-import OfferBanner from './components/OfferBanner'
 import TopBar from './components/TopBar'
 import Navbar from './components/Navbar'
 import Hero from './components/Hero'
@@ -20,26 +19,20 @@ import Footer from './components/Footer'
 import FloatingButtons from './components/FloatingButtons'
 import Toast from './components/Toast'
 import useReveal from './hooks/useReveal'
-import { business } from './data/siteData'
 
 function App() {
   const [toast, setToast] = useState('')
   useReveal()
 
-  const handleCall = () => {
-    window.location.href = business.phoneHref
-  }
-
   const closeToast = useCallback(() => setToast(''), [])
 
   return (
     <>
-      <OfferBanner />
       <TopBar />
       <Navbar />
       <main>
         <Hero />
-        <Services onBook={handleCall} />
+        <Services />
         <Brands />
         <WhyUs />
         <HowItWorks />
