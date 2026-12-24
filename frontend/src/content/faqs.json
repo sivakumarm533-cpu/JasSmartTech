@@ -13,6 +13,10 @@
       "a": "Visiting and inspection is ₹199. It is waived if you go ahead with the repair or service."
     },
     {
+      "q": "Do you repair fridges?",
+      "a": "Yes. We service single-door, double-door and side-by-side fridges, including cooling problems, gas refill, compressor, thermostat and door seal repairs."
+    },
+    {
       "q": "Which brands do you service?",
       "a": "We service all major brands including LG, Samsung, Whirlpool, IFB, Voltas, Daikin, Bosch, Blue Star and more."
     },

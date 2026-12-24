@@ -1,13 +1,14 @@
 import { useState } from 'react'
 import Icon from './Icon'
-import { services } from '../data/siteData'
+import { business, services, whatsappLink } from '../data/siteData'
 
 const tabs = [
-  { key: 'ac', label: 'AC Services', icon: 'ac', appliance: 'AC' },
+  { key: 'ac', label: 'AC', icon: 'ac', appliance: 'AC' },
   { key: 'washing', label: 'Washing Machine', icon: 'washer', appliance: 'Washing Machine' },
+  { key: 'fridge', label: 'Fridge', icon: 'fridge', appliance: 'Fridge' },
 ]
 
-function Services({ onBook }) {
+function Services() {
   const [active, setActive] = useState('ac')
   const tab = tabs.find((t) => t.key === active)
 
@@ -17,7 +18,7 @@ function Services({ onBook }) {
         <div className="services-head">
           <div>
             <span className="section-tag">Our Services</span>
-            <h2>Everything your AC & washing machine needs</h2>
+            <h2>AC, washing machine and fridge experts</h2>
             <p>From installation to complex PCB repairs — one call does it all.</p>
           </div>
 
@@ -39,26 +40,26 @@ function Services({ onBook }) {
 
         <div className="card-grid" key={active}>
           {services[active].map((s, i) => (
-            <article
-              className="service-card"
-              key={s.title}
-              style={{ '--i': i }}
-              onClick={() => onBook(tab.appliance, s.title)}
-            >
-              <span className="service-num">{String(i + 1).padStart(2, '0')}</span>
+            <article className="service-card" key={s.title} style={{ '--i': i }}>
               <span className="icon-box">
                 <Icon name={s.icon} size={26} />
               </span>
               <h3>{s.title}</h3>
               <p>{s.desc}</p>
-              {/* <span className="service-card-foot">
-                <span className="price">
-                  Starts at <strong>₹{s.price}</strong>
-                </span>
-                <button type="button" className="service-arrow" aria-label={`Book ${s.title}`}>
-                  <Icon name="chevron" size={20} />
-                </button>
-              </span> */}
+              <div className="service-actions">
+                <a
+                  href={whatsappLink(`Hi, I would like to book a service.\nAppliance: ${tab.appliance}\nService: ${s.title}\nMy area: `)}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="service-book"
+                  aria-label={`Book ${s.title} on WhatsApp`}
+                >
+                  <Icon name="whatsapp" size={18} /> Book on WhatsApp
+                </a>
+                <a href={business.phoneHref} className="service-call" aria-label={`Call about ${s.title}`}>
+                  <Icon name="phone" size={18} />
+                </a>
+              </div>
             </article>
           ))}
         </div>

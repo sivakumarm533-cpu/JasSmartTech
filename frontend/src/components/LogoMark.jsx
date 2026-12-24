@@ -1,12 +1,12 @@
-// Brand mark: a washer drum with a snowflake inside (AC + washing machine).
+// Brand mark: a washer drum with a snowflake inside (cooling + washing).
 // Keep in sync with public/favicon.svg.
 function LogoMark({ size = 40, className = '' }) {
   return (
     <svg className={`logo-mark ${className}`} width={size} height={size} viewBox="0 0 64 64" aria-hidden="true">
       <defs>
         <linearGradient id="logo-mark-g" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0" stopColor="#2f80ff" />
-          <stop offset="1" stopColor="#5b21b6" />
+          <stop offset="0" stopColor="#1674e8" />
+          <stop offset="1" stopColor="#07849f" />
         </linearGradient>
       </defs>
       <rect width="64" height="64" rx="16" fill="url(#logo-mark-g)" />

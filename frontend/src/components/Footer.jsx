@@ -55,10 +55,10 @@ function Footer() {
                 <span className="logo-name">
                   Jas<span>SmartTech</span>
                 </span>
-                <small>AC & Washer Experts</small>
+                <small>AC, Washer & Fridge Care</small>
               </span>
             </a>
-            <p>Doorstep AC and washing machine service with certified technicians, genuine parts and a 30-day warranty.</p>
+            <p>Doorstep AC, washing machine and fridge service with certified technicians, genuine parts and a 30-day warranty.</p>
             <div className="socials">
               {socials.map((s) => (
                 <a key={s.label} href={s.href} aria-label={s.label} target="_blank" rel="noreferrer">
@@ -94,6 +94,17 @@ function Footer() {
             <h4>Washing Machine</h4>
             <ul>
               {services.washing.map((s) => (
+                <li key={s.title}>
+                  <a href="#services">{s.title}</a>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <div>
+            <h4>Fridge</h4>
+            <ul>
+              {services.fridge.map((s) => (
                 <li key={s.title}>
                   <a href="#services">{s.title}</a>
                 </li>

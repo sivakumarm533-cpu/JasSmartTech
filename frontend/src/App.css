@@ -1,28 +1,37 @@
 /* ======================= BASIC SETTINGS START ====================== */
 :root {
-  /* Modern palette: electric blue → violet */
-  --primary-rgb: 67, 97, 238;
-  --color-primary: #4361ee;
-  --color-primary-2: #7c3aed;
-  --color-primary-deep: #5b21b6;
-  --gradient-primary: linear-gradient(135deg, #4361ee 0%, #7c3aed 100%);
-  --gradient-accent: linear-gradient(135deg, #ff7a18 0%, #ff3d77 100%);
-  --color-secondary: #64748b;
-  --color-text: #0f172a;
-  --color-muted: #64748b;
+  /* Cool, clean palette: deep blue → teal. Orange is kept for the Call button. */
+  --primary-rgb: 10, 88, 202;
+  --color-primary: #0a58ca;
+  --color-primary-2: #087f9f;
+  --color-primary-deep: #073b7a;
+  --gradient-primary: linear-gradient(135deg, #0a58ca 0%, #087f9f 100%);
+  --gradient-accent: linear-gradient(135deg, #ff9a3d 0%, #ff7a00 100%);
+  --color-secondary: #52667d;
+  --color-text: #0a2540;
+  --color-muted: #52667d;
   --color-bg: #ffffff;
-  --color-surface: #f6f7fb;
-  --color-border: #e8eaf2;
+  --color-surface: #f3f8fc;
+  --color-border: #dde8f1;
 
   --font-sans: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
   --font-display: "Plus Jakarta Sans", "Inter", system-ui, sans-serif;
   --radius: 14px;
-  --shadow: 0 1px 2px rgba(15, 23, 42, 0.04), 0 8px 24px rgba(15, 23, 42, 0.06);
-  --shadow-lg: 0 2px 6px rgba(15, 23, 42, 0.04), 0 24px 56px rgba(15, 23, 42, 0.1);
-  --shadow-glow: 0 12px 32px rgba(var(--primary-rgb), 0.32);
+  /* Shadow scale. Each one fades out before the usual gap to its neighbour
+     (cards 20px apart, panels 40px, stacked buttons 12px) so shadows never overlap. */
+  --shadow: 0 1px 2px rgba(6, 33, 63, 0.05), 0 4px 12px rgba(6, 33, 63, 0.05);
+  --shadow-lg: 0 2px 4px rgba(6, 33, 63, 0.05), 0 8px 16px -4px rgba(6, 33, 63, 0.14);
+  --shadow-panel: 0 14px 28px -10px rgba(6, 33, 63, 0.3);
+  --shadow-btn: 0 4px 10px -3px rgba(6, 33, 63, 0.3);
+
+  /* Section spacing: change it here, responsive.css adjusts it per screen size */
+  --section-space: 88px;
+  --head-space: 40px;
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
   --transition: 0.35s var(--ease);
-  --container-width: 1240px;
+  /* widest a section gets, including the side margins below */
+  --container-width: 1272px;
+  --side-space: 32px;
 }
 
 *,
@@ -90,11 +99,11 @@ button {
   width: 100%;
   max-width: var(--container-width);
   margin: 0 auto;
-  padding: 0 16px;
+  padding: 0 var(--side-space);
 }
 
 .section {
-  padding: 80px 0;
+  padding: var(--section-space) 0;
 }
 
 .btn {
@@ -119,12 +128,12 @@ button {
 
 /* ======================= SHARED UTILITIES START ====================== */
 :root {
-  --color-primary-dark: #3a0ca3;
-  --color-primary-soft: #eef0ff;
+  --color-primary-dark: #073b7a;
+  --color-primary-soft: #e6f2fd;
   --color-accent: #ff7a00;
   --color-success: #16a34a;
-  --color-whatsapp: #25d366;
-  --color-dark: #0b0f1f;
+  --color-whatsapp: #0f7f41;
+  --color-dark: #06213f;
   --radius-lg: 22px;
 }
 
@@ -175,7 +184,7 @@ button {
 
 .section-head {
   max-width: 640px;
-  margin: 0 auto 48px;
+  margin: 0 auto var(--head-space);
   text-align: center;
 }
 
