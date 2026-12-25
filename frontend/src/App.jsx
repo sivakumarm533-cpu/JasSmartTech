@@ -1,4 +1,4 @@
-import { useCallback, useState } from 'react'
+import { useCallback, useEffect, useState } from 'react'
 import './App.css'
 import './assets/css/component.css'
 import './assets/css/modern.css'
@@ -17,12 +17,19 @@ import FAQ from './components/FAQ'
 import Contact from './components/Contact'
 import Footer from './components/Footer'
 import FloatingButtons from './components/FloatingButtons'
+import LegalPage from './components/LegalPage'
 import Toast from './components/Toast'
 import useReveal from './hooks/useReveal'
+import { legalPage } from './data/siteData'
 
 function App() {
   const [toast, setToast] = useState('')
   useReveal()
+
+  // links like /#faq load before the sections exist, so scroll once they do
+  useEffect(() => {
+    document.getElementById(window.location.hash.slice(1))?.scrollIntoView()
+  }, [])
 
   const closeToast = useCallback(() => setToast(''), [])
 
@@ -31,17 +38,23 @@ function App() {
       <TopBar />
       <Navbar />
       <main>
-        <Hero />
-        <Services />
-        <Brands />
-        <WhyUs />
-        <HowItWorks />
-        {/* <Pricing onBook={handleCall} /> */}
-        {/* <BookingForm preset={null} onSuccess={setToast} /> */}
-        <Testimonials />
-        <ServiceAreas />
-        <FAQ />
-        <Contact />
+        {legalPage ? (
+          <LegalPage page={legalPage} />
+        ) : (
+          <>
+            <Hero />
+            <Services />
+            <Brands />
+            <WhyUs />
+            <HowItWorks />
+            {/* <Pricing onBook={handleCall} /> */}
+            {/* <BookingForm preset={null} onSuccess={setToast} /> */}
+            <Testimonials />
+            <ServiceAreas />
+            <FAQ />
+            <Contact />
+          </>
+        )}
       </main>
       <Footer />
       <FloatingButtons />

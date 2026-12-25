@@ -940,6 +940,14 @@
     padding: 10px 14px calc(10px + env(safe-area-inset-bottom));
     border-top: 1px solid var(--color-border);
     background-color: #fff;
+    transform: translateY(100%);
+    visibility: hidden;
+    transition: transform 0.3s var(--ease), visibility 0.3s;
+  }
+
+  .floating-buttons.show {
+    transform: none;
+    visibility: visible;
   }
 
   .float-call,
@@ -956,18 +964,14 @@
     animation: none;
   }
 
-  .float-call {
-    background: #ff9a3d;
-    color: var(--color-dark);
-  }
-
-  .float-whatsapp {
-    background: var(--color-whatsapp);
-  }
-
   .float-call:hover,
   .float-whatsapp:hover {
     transform: none;
+  }
+
+  .float-call:active,
+  .float-whatsapp:active {
+    transform: scale(0.94);
   }
 
   .float-btn span {
@@ -1025,10 +1029,31 @@
 }
 /* ======================= PHONE ACTION BAR END ====================== */
 
+/* Touch screens: tapping should not select text or flash a blue box.
+   Contact details, legal text and inputs can still be copied. */
+@media (pointer: coarse), (max-width: 768px) {
+  body {
+    -webkit-user-select: none;
+    user-select: none;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  input,
+  textarea,
+  .legal-text,
+  .contact-card strong,
+  .footer-contact-item strong {
+    -webkit-user-select: text;
+    user-select: text;
+  }
+}
+
 /* ======================= REDUCED MOTION START ====================== */
 @media (prefers-reduced-motion: reduce) {
   /* hero */
   .hero-float,
+  .hero-highlight,
+  .hero-stage svg,
   .hero-drum,
   .hero-air path,
   .brands-track {

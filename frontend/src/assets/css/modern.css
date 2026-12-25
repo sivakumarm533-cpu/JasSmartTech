@@ -89,17 +89,29 @@ html {
   border-color: transparent;
 }
 
-.btn-whatsapp,
-.btn-whatsapp:hover {
-  background: var(--color-whatsapp);
-  box-shadow: var(--shadow-btn);
+.btn-whatsapp {
+  background: var(--btn-whatsapp);
+  color: #fff;
 }
 
-.btn-accent,
+.btn-accent {
+  background: var(--btn-call);
+  color: #fff;
+}
+
+.btn-whatsapp,
+.btn-accent {
+  border: 0;
+  font-weight: 700;
+  box-shadow: inset 0 -3px 0 rgba(0, 0, 0, 0.14), var(--shadow-btn);
+}
+
+.btn-whatsapp:hover {
+  background: var(--btn-whatsapp-dark);
+}
+
 .btn-accent:hover {
-  background: linear-gradient(135deg, #ff9f45, #ff8a1f);
-  color: var(--color-dark);
-  box-shadow: var(--shadow-btn);
+  background: var(--btn-call-dark);
 }
 
 .btn-light,
@@ -130,7 +142,7 @@ html {
   gap: 8px;
   padding: 6px 14px 6px 10px;
   border: 1px solid rgba(var(--primary-rgb), 0.18);
-  background: linear-gradient(135deg, rgba(var(--primary-rgb), 0.08), rgba(8, 145, 178, 0.08));
+  background: linear-gradient(135deg, rgba(var(--primary-rgb), 0.08), rgba(0, 163, 255, 0.08));
   font-size: 0.78rem;
   font-weight: 700;
   letter-spacing: 0.08em;
@@ -169,7 +181,7 @@ html {
 
 .icon-box {
   border-radius: 16px;
-  background: linear-gradient(135deg, rgba(var(--primary-rgb), 0.12), rgba(8, 145, 178, 0.12));
+  background: linear-gradient(135deg, rgba(var(--primary-rgb), 0.12), rgba(0, 163, 255, 0.12));
 }
 
 /* ---------- Top bar ---------- */
@@ -179,7 +191,7 @@ html {
 }
 
 .topbar-item svg {
-  color: #7dd3ee;
+  color: #7cc7ff;
 }
 
 /* ---------- Navbar (glass) ---------- */
@@ -216,7 +228,7 @@ html {
 }
 
 .navbar-call-icon {
-  background: linear-gradient(135deg, rgba(var(--primary-rgb), 0.12), rgba(8, 145, 178, 0.12));
+  background: linear-gradient(135deg, rgba(var(--primary-rgb), 0.12), rgba(0, 163, 255, 0.12));
 }
 
 .drawer {
@@ -232,8 +244,10 @@ html {
   /* the services section below is white too, so half the usual gap is enough */
   padding: 56px 0 calc(var(--section-space) / 2);
   background:
-    radial-gradient(60% 50% at 85% 10%, rgba(8, 145, 178, 0.14), transparent 70%),
-    linear-gradient(180deg, #e9f5fc 0%, #ffffff 100%);
+    linear-gradient(to top, #fff, transparent 35%),
+    linear-gradient(rgba(var(--primary-rgb), 0.06) 1px, transparent 1px) 0 0 / 56px 56px,
+    linear-gradient(90deg, rgba(var(--primary-rgb), 0.06) 1px, transparent 1px) 0 0 / 56px 56px,
+    linear-gradient(180deg, #e6f0ff 0%, #ffffff 100%);
 }
 
 .hero-shape {
@@ -251,10 +265,36 @@ html {
 }
 
 .hero-highlight {
-  background: var(--gradient-primary);
-  -webkit-background-clip: text;
-  background-clip: text;
+  background:
+    var(--gradient-primary),
+    linear-gradient(90deg, #ff7a00, #ffb347) 0 88% / 0 0.13em no-repeat;
+  -webkit-background-clip: text, border-box;
+  background-clip: text, border-box;
   color: transparent;
+  animation: word-underline 9s var(--ease) infinite;
+}
+
+/* each word and its appliance take a 3s turn */
+.hero-ac,
+.hero-wm,
+.hero-fridge {
+  animation: appliance-lift 9s var(--ease) infinite;
+}
+
+.show-ac, .hero-ac { animation-delay: 0.6s; }
+.show-wm, .hero-wm { animation-delay: 3.6s; }
+.show-fridge, .hero-fridge { animation-delay: 6.6s; }
+
+@keyframes word-underline {
+  0% { background-size: auto, 0 0.13em; background-position: 0 0, 0 88%; }
+  7%, 27% { background-size: auto, 100% 0.13em; background-position: 0 0, 0 88%; }
+  27.1% { background-size: auto, 100% 0.13em; background-position: 0 0, 100% 88%; }
+  33%, 100% { background-size: auto, 0 0.13em; background-position: 0 0, 100% 88%; }
+}
+
+@keyframes appliance-lift {
+  0%, 33%, 100% { transform: none; }
+  7%, 27% { transform: translateY(-10px) scale(1.06); }
 }
 
 .hero-rating {
@@ -303,7 +343,7 @@ html {
 
 .hero-stage {
   border-radius: 44px;
-  background: linear-gradient(150deg, #0a58ca 0%, #0779b8 55%, #1ba6c4 100%);
+  background: linear-gradient(150deg, #0b4df5 0%, #0b7bff 55%, #1fb6ff 100%);
   box-shadow: var(--shadow-panel), inset 0 1px 0 rgba(255, 255, 255, 0.25);
 }
 
@@ -347,7 +387,7 @@ html {
 
 .service-card .icon-box {
   border-radius: 18px;
-  background: linear-gradient(135deg, rgba(var(--primary-rgb), 0.12), rgba(8, 145, 178, 0.12));
+  background: linear-gradient(135deg, rgba(var(--primary-rgb), 0.12), rgba(0, 163, 255, 0.12));
 }
 
 /* ---------- Brands ---------- */
@@ -365,8 +405,8 @@ html {
 .why-panel {
   border-radius: 36px;
   background:
-    radial-gradient(80% 60% at 100% 0%, rgba(8, 145, 178, 0.45), transparent 60%),
-    linear-gradient(160deg, #06213f 0%, #0a3a6b 100%);
+    radial-gradient(80% 60% at 100% 0%, rgba(0, 163, 255, 0.45), transparent 60%),
+    linear-gradient(160deg, #071a45 0%, #0f45c9 100%);
   box-shadow: var(--shadow-panel);
 }
 
@@ -494,8 +534,8 @@ html {
 /* ---------- Booking ---------- */
 .booking-aside {
   background:
-    radial-gradient(80% 60% at 100% 0%, rgba(34, 184, 214, 0.5), transparent 60%),
-    linear-gradient(165deg, #0a58ca, #073b7a);
+    radial-gradient(80% 60% at 100% 0%, rgba(56, 200, 255, 0.5), transparent 60%),
+    linear-gradient(165deg, #0b5cff, #0a37cc);
 }
 
 .service-option,
@@ -543,11 +583,11 @@ html {
 
 /* ---------- Service areas ---------- */
 .service-areas {
-  background-color: #073b7a;
+  background-color: #0a37cc;
   background-image:
     radial-gradient(rgba(255, 255, 255, 0.12) 1px, transparent 1px),
-    radial-gradient(60% 80% at 100% 0%, rgba(34, 184, 214, 0.55), transparent 60%),
-    linear-gradient(135deg, #0a58ca, #073b7a);
+    radial-gradient(60% 80% at 100% 0%, rgba(56, 200, 255, 0.55), transparent 60%),
+    linear-gradient(135deg, #0b5cff, #0a37cc);
   background-size: 24px 24px, 100% 100%, 100% 100%;
 }
 
@@ -566,7 +606,7 @@ html {
   border-left: none;
   border-radius: 24px;
   background:
-    linear-gradient(135deg, rgba(var(--primary-rgb), 0.06), rgba(8, 145, 178, 0.06)),
+    linear-gradient(135deg, rgba(var(--primary-rgb), 0.06), rgba(0, 163, 255, 0.06)),
     #fff;
 }
 
@@ -589,8 +629,8 @@ html {
   overflow: hidden;
   border-radius: 32px;
   background:
-    radial-gradient(60% 100% at 100% 0%, rgba(34, 184, 214, 0.45), transparent 60%),
-    linear-gradient(135deg, #0a58ca, #073b7a);
+    radial-gradient(60% 100% at 100% 0%, rgba(56, 200, 255, 0.45), transparent 60%),
+    linear-gradient(135deg, #0b5cff, #0a37cc);
   box-shadow: var(--shadow-panel);
 }
 
@@ -608,9 +648,9 @@ a.contact-card:hover {
 .footer {
   isolation: isolate;
   background:
-    radial-gradient(60% 55% at 8% 0%, rgba(10, 88, 202, 0.24), transparent 70%),
-    radial-gradient(55% 60% at 92% 18%, rgba(8, 145, 178, 0.22), transparent 72%),
-    linear-gradient(135deg, #06213f 0%, #083358 54%, #051a33 100%);
+    radial-gradient(60% 55% at 8% 0%, rgba(11, 92, 255, 0.24), transparent 70%),
+    radial-gradient(55% 60% at 92% 18%, rgba(0, 163, 255, 0.22), transparent 72%),
+    linear-gradient(135deg, #071a45 0%, #0a2b73 54%, #06153a 100%);
   color: #b8c0df;
 }
 
@@ -659,7 +699,7 @@ a.contact-card:hover {
 .footer::before {
   height: 1px;
   z-index: 2;
-  background: linear-gradient(90deg, transparent, rgba(var(--primary-rgb), 0.8), rgba(34, 184, 214, 0.8), transparent);
+  background: linear-gradient(90deg, transparent, rgba(var(--primary-rgb), 0.8), rgba(56, 200, 255, 0.8), transparent);
 }
 
 .footer-contact-item {
@@ -692,7 +732,7 @@ a.contact-card:hover {
 /* the brand gradient is too dark on the navy footer */
 .footer .logo-name span {
   background: none;
-  color: #7dd3ee;
+  color: #7cc7ff;
 }
 
 /* ---------- Floating + toast ---------- */
@@ -705,11 +745,13 @@ a.contact-card:hover {
 }
 
 .float-whatsapp {
-  background: #1fae57;
+  background: var(--btn-whatsapp);
+  color: #fff;
 }
 
 .float-call {
-  background: var(--gradient-primary);
+  background: var(--btn-call);
+  color: #fff;
 }
 
 .toast {
@@ -828,13 +870,58 @@ a.contact-card:hover {
   animation-play-state: paused;
 }
 
+/* Call and WhatsApp buttons: the icons take turns, one light sweep in the hero */
+.btn-accent svg {
+  animation: phone-ring 4s ease-in-out 1s infinite;
+}
+
+.btn-whatsapp svg {
+  animation: wa-bounce 4s ease-in-out 3s infinite;
+}
+
+.hero-quick .btn::after {
+  display: block;
+  animation: btn-shine 8s ease-in-out 2s infinite;
+}
+
+.hero-quick .btn-whatsapp::after {
+  animation-delay: 4s;
+}
+
+.btn-accent:active,
+.btn-whatsapp:active,
+.float-call:active,
+.float-whatsapp:active {
+  transform: scale(0.94);
+  transition-duration: 0.1s;
+}
+
+/* service cards: only on hover, so a full grid stays calm */
+.service-call:hover svg {
+  animation: phone-ring 2s ease-in-out;
+}
+
+.service-book:hover svg {
+  animation: wa-bounce 2s ease-in-out;
+}
+
+.service-call:active,
+.service-book:active {
+  transform: scale(0.94);
+}
+
+@keyframes btn-shine {
+  0% { transform: translateX(-120%); }
+  12%, 100% { transform: translateX(120%); }
+}
+
 @keyframes float-pop {
   from { opacity: 0; transform: scale(0.3) translateY(20px); }
 }
 
 @keyframes pulse-call {
-  0% { box-shadow: 0 12px 30px rgba(15, 23, 42, 0.25), 0 0 0 0 rgba(var(--primary-rgb), 0.55); }
-  70%, 100% { box-shadow: 0 12px 30px rgba(15, 23, 42, 0.25), 0 0 0 18px rgba(var(--primary-rgb), 0); }
+  0% { box-shadow: 0 12px 30px rgba(15, 23, 42, 0.25), 0 0 0 0 rgba(240, 100, 0, 0.55); }
+  70%, 100% { box-shadow: 0 12px 30px rgba(15, 23, 42, 0.25), 0 0 0 18px rgba(240, 100, 0, 0); }
 }
 
 @keyframes pulse-whatsapp {
@@ -863,7 +950,12 @@ a.contact-card:hover {
   .float-call,
   .float-whatsapp,
   .float-call svg,
-  .float-whatsapp svg {
+  .float-whatsapp svg,
+  .btn-accent svg,
+  .btn-whatsapp svg,
+  .service-call:hover svg,
+  .service-book:hover svg,
+  .hero-quick .btn::after {
     animation: none;
   }
 }

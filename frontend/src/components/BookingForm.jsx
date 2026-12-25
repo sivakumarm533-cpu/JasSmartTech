@@ -328,7 +328,7 @@ function BookingForm({ preset, onSuccess }) {
                         </div>
                         <div className="form-group">
                           <label htmlFor="pincode">Pincode</label>
-                          <input type="text" inputMode="numeric" maxLength={6} placeholder="600001" autoComplete="postal-code" {...field('pincode')} />
+                          <input type="text" inputMode="numeric" maxLength={6} placeholder="641001" autoComplete="postal-code" {...field('pincode')} />
                           {errors.pincode && <small className="error">{errors.pincode}</small>}
                         </div>
                       </div>

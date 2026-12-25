@@ -28,11 +28,11 @@ collections:
         file: frontend/src/content/business.json
         fields:
           - { label: 'Business name', name: name, widget: string }
-          - { label: 'Phone (shown on site)', name: phone, widget: string, hint: 'e.g. +91 98765 43210. The call link is built from this.' }
+          - { label: 'Phone (shown on site)', name: phone, widget: string, hint: 'e.g. +91 99522 83025. The call link is built from this.' }
           - label: 'WhatsApp number'
             name: whatsapp
             widget: string
-            hint: 'Country code + number, e.g. 919876543210'
+            hint: 'Country code + number, e.g. 919952283025'
             pattern: ['^\+?[0-9 ]{10,15}$', 'Digits only, with country code']
           - { label: 'Email', name: email, widget: string }
           - { label: 'Address', name: address, widget: text, required: false, hint: 'Leave empty to hide the address card' }
@@ -111,7 +111,7 @@ collections:
             summary: '{{fields.name}} ({{fields.area}}) — {{fields.rating}}★'
             fields:
               - { label: 'Customer name', name: name, widget: string }
-              - { label: 'Area', name: area, widget: string }
+              - { label: 'Area', name: area, widget: string, required: false }
               - { label: 'Rating', name: rating, widget: number, value_type: int, min: 1, max: 5, default: 5 }
               - { label: 'Review', name: text, widget: text }
 
@@ -184,3 +184,23 @@ collections:
               widget: string
               hint: 'Format: 9 AM – 11 AM'
               pattern: ['^\d{1,2}\s*(AM|PM)\s*[–-]\s*\d{1,2}\s*(AM|PM)$', 'Use the format "9 AM – 11 AM"']
+
+      - name: privacy
+        label: Privacy Policy
+        file: frontend/src/content/privacy.json
+        fields: &legal_fields
+          - { label: 'Page title', name: title, widget: string }
+          - { label: 'Last updated', name: updated, widget: string, hint: 'e.g. 25 December 2026' }
+          - { label: 'Intro', name: intro, widget: text }
+          - label: Sections
+            name: sections
+            widget: list
+            summary: '{{fields.title}}'
+            fields:
+              - { label: Heading, name: title, widget: string }
+              - { label: Text, name: text, widget: text, hint: 'Start a new line for a new paragraph' }
+
+      - name: terms
+        label: Terms of Service
+        file: frontend/src/content/terms.json
+        fields: *legal_fields

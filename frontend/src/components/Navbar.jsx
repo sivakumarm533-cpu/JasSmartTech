@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import Icon from './Icon'
 import LogoMark from './LogoMark'
-import { business, whatsappLink } from '../data/siteData'
+import { business, homeLink, legalPage, whatsappLink } from '../data/siteData'
 
 const links = [
   { label: 'Home', href: '#home', icon: 'home' },
@@ -14,7 +14,7 @@ const links = [
 
 function Logo() {
   return (
-    <a href="#home" className="navbar-logo" aria-label={`${business.name} home`}>
+    <a href={homeLink('#home')} className="navbar-logo" aria-label={`${business.name} home`}>
       <LogoMark size={42} />
       <span className="logo-text">
         <span className="logo-name">
@@ -29,7 +29,7 @@ function Logo() {
 function Navbar() {
   const [open, setOpen] = useState(false)
   const [scrolled, setScrolled] = useState(false)
-  const [active, setActive] = useState('#home')
+  const [active, setActive] = useState(legalPage ? '' : '#home')
 
   // Shrink + glass effect once the page scrolls.
   useEffect(() => {
@@ -80,7 +80,7 @@ function Navbar() {
             {links.map((link) => (
               <li key={link.href}>
                 <a
-                  href={link.href}
+                  href={homeLink(link.href)}
                   className={active === link.href ? 'active' : ''}
                   aria-current={active === link.href ? 'true' : undefined}
                 >
@@ -132,7 +132,7 @@ function Navbar() {
         <ul className="drawer-links">
           {links.map((link, i) => (
             <li key={link.href} style={{ '--i': i }}>
-              <a href={link.href} onClick={close} className={active === link.href ? 'active' : ''}>
+              <a href={homeLink(link.href)} onClick={close} className={active === link.href ? 'active' : ''}>
                 <span className="drawer-link-icon">
                   <Icon name={link.icon} size={20} />
                 </span>
@@ -148,7 +148,7 @@ function Navbar() {
             <Icon name="clock" size={16} /> {business.hours}
           </p>
           <div className="drawer-quick">
-            <a href={business.phoneHref} className="btn btn-outline">
+            <a href={business.phoneHref} className="btn btn-accent">
               <Icon name="phone" size={18} /> Call
             </a>
             <a href={whatsappLink()} target="_blank" rel="noreferrer" className="btn btn-whatsapp">

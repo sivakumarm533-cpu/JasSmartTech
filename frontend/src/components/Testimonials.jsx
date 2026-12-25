@@ -23,7 +23,7 @@ function Testimonials() {
                 <span className="avatar">{t.name.charAt(0)}</span>
                 <span>
                   <strong>{t.name}</strong>
-                  <small>{t.area}</small>
+                  {t.area && <small>{t.area}</small>}
                 </span>
               </figcaption>
             </figure>

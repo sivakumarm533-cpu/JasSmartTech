@@ -17,7 +17,7 @@ function FAQ() {
             <h3>Still have a question?</h3>
             <p>Talk to our support team — we reply within 10 minutes.</p>
             <div className="faq-help-actions">
-              <a href={business.phoneHref} className="btn">
+              <a href={business.phoneHref} className="btn btn-accent">
                 <Icon name="phone" size={18} /> Call
               </a>
               <a href={whatsappLink('Hi, I have a question.')} target="_blank" rel="noreferrer" className="btn btn-whatsapp">

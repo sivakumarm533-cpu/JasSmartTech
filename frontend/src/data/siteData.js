@@ -12,6 +12,8 @@ import testimonialsData from '../content/testimonials.json'
 import areasData from '../content/areas.json'
 import faqsData from '../content/faqs.json'
 import slotsData from '../content/time-slots.json'
+import privacy from '../content/privacy.json'
+import terms from '../content/terms.json'
 
 const digits = (s = '') => String(s).replace(/\D/g, '')
 
@@ -23,6 +25,12 @@ export const business = {
 
 export const whatsappLink = (text = 'Hi, I would like to book a service.') =>
   `https://wa.me/${business.whatsapp}?text=${encodeURIComponent(text)}`
+
+// /privacy/ and /terms/ show a legal page, every other path shows the home page
+export const legalPage = { privacy, terms }[window.location.pathname.split('/')[1]]
+
+// section links must go back to the home page when opened from a legal page
+export const homeLink = (hash) => (legalPage ? `/${hash}` : hash)
 
 export const services = {
   ac: servicesData.ac || [],

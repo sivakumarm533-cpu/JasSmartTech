@@ -22,4 +22,9 @@ const decapAdmin = {
 // https://vite.dev/config/
 export default defineConfig({
   plugins: [react(), decapAdmin],
+  build: {
+    rolldownOptions: {
+      input: ['index.html', 'privacy/index.html', 'terms/index.html'],
+    },
+  },
 })

@@ -1,6 +1,6 @@
 import Icon from './Icon'
 import LogoMark from './LogoMark'
-import { business, services, serviceAreas, whatsappLink } from '../data/siteData'
+import { business, homeLink, services, serviceAreas, whatsappLink } from '../data/siteData'
 
 const quickLinks = [
   { label: 'Home', href: '#home' },
@@ -49,7 +49,7 @@ function Footer() {
 
         <div className="footer-grid">
           <div className="footer-brand">
-            <a href="#home" className="navbar-logo">
+            <a href={homeLink('#home')} className="navbar-logo">
               <LogoMark size={44} />
               <span className="logo-text">
                 <span className="logo-name">
@@ -73,7 +73,7 @@ function Footer() {
             <ul>
               {quickLinks.map((l) => (
                 <li key={l.href}>
-                  <a href={l.href}>{l.label}</a>
+                  <a href={homeLink(l.href)}>{l.label}</a>
                 </li>
               ))}
             </ul>
@@ -84,7 +84,7 @@ function Footer() {
             <ul>
               {services.ac.map((s) => (
                 <li key={s.title}>
-                  <a href="#services">{s.title}</a>
+                  <a href={homeLink('#services')}>{s.title}</a>
                 </li>
               ))}
             </ul>
@@ -95,7 +95,7 @@ function Footer() {
             <ul>
               {services.washing.map((s) => (
                 <li key={s.title}>
-                  <a href="#services">{s.title}</a>
+                  <a href={homeLink('#services')}>{s.title}</a>
                 </li>
               ))}
             </ul>
@@ -106,7 +106,7 @@ function Footer() {
             <ul>
               {services.fridge.map((s) => (
                 <li key={s.title}>
-                  <a href="#services">{s.title}</a>
+                  <a href={homeLink('#services')}>{s.title}</a>
                 </li>
               ))}
             </ul>
@@ -131,9 +131,9 @@ function Footer() {
         <div className="container footer-bottom-inner">
           <p>© {new Date().getFullYear()} {business.name}. All rights reserved.</p>
           <div className="footer-legal">
-            <a href="#">Privacy Policy</a>
-            <a href="#">Terms of Service</a>
-            <a href="#home" className="back-to-top" aria-label="Back to top">
+            <a href="/privacy/">Privacy Policy</a>
+            <a href="/terms/">Terms of Service</a>
+            <a href="#top" className="back-to-top" aria-label="Back to top">
               <Icon name="chevron" size={18} />
             </a>
           </div>

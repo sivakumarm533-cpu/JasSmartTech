@@ -1,10 +1,11 @@
 import { useEffect, useState } from 'react'
 import Icon from './Icon'
-import { business, whatsappLink } from '../data/siteData'
+import { business, legalPage, whatsappLink } from '../data/siteData'
 
 function FloatingButtons() {
   // Back-to-top only appears once the visitor has scrolled down a bit.
   const [showTop, setShowTop] = useState(false)
+  const [showBar, setShowBar] = useState(Boolean(legalPage))
 
   useEffect(() => {
     const onScroll = () => setShowTop(window.scrollY > 600)
@@ -13,11 +14,22 @@ function FloatingButtons() {
     return () => window.removeEventListener('scroll', onScroll)
   }, [])
 
+  // Phones: hide the bottom bar while the same buttons are visible in the hero.
+  useEffect(() => {
+    const heroButtons = document.querySelector('.hero-quick')
+    if (!heroButtons) return
+    const io = new IntersectionObserver(([entry]) => setShowBar(!entry.isIntersecting), {
+      rootMargin: '-80px 0px 0px 0px',
+    })
+    io.observe(heroButtons)
+    return () => io.disconnect()
+  }, [])
+
   return (
-    <div className="floating-buttons">
+    <div className={`floating-buttons${showBar ? ' show' : ''}`}>
       <a
         className={`float-btn float-top${showTop ? ' visible' : ''}`}
-        href="#home"
+        href="#top"
         aria-label="Back to top"
         tabIndex={showTop ? 0 : -1}
         aria-hidden={!showTop}

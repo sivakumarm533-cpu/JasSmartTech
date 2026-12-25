@@ -1,18 +1,18 @@
 /* ======================= BASIC SETTINGS START ====================== */
 :root {
   /* Cool, clean palette: deep blue → teal. Orange is kept for the Call button. */
-  --primary-rgb: 10, 88, 202;
-  --color-primary: #0a58ca;
-  --color-primary-2: #087f9f;
-  --color-primary-deep: #073b7a;
-  --gradient-primary: linear-gradient(135deg, #0a58ca 0%, #087f9f 100%);
+  --primary-rgb: 11, 92, 255;
+  --color-primary: #0b5cff;
+  --color-primary-2: #0088f5;
+  --color-primary-deep: #0a37cc;
+  --gradient-primary: linear-gradient(135deg, #0b5cff 0%, #0088f5 100%);
   --gradient-accent: linear-gradient(135deg, #ff9a3d 0%, #ff7a00 100%);
   --color-secondary: #52667d;
-  --color-text: #0a2540;
+  --color-text: #0a1f44;
   --color-muted: #52667d;
   --color-bg: #ffffff;
-  --color-surface: #f3f8fc;
-  --color-border: #dde8f1;
+  --color-surface: #f1f6ff;
+  --color-border: #d9e6fb;
 
   --font-sans: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
   --font-display: "Plus Jakarta Sans", "Inter", system-ui, sans-serif;
@@ -128,12 +128,16 @@ button {
 
 /* ======================= SHARED UTILITIES START ====================== */
 :root {
-  --color-primary-dark: #073b7a;
-  --color-primary-soft: #e6f2fd;
+  --color-primary-dark: #0a37cc;
+  --color-primary-soft: #e1ecff;
   --color-accent: #ff7a00;
+  --btn-call: #f06400;
+  --btn-call-dark: #d95700;
+  --btn-whatsapp: #12a150;
+  --btn-whatsapp-dark: #0e8a43;
   --color-success: #16a34a;
   --color-whatsapp: #0f7f41;
-  --color-dark: #06213f;
+  --color-dark: #071a45;
   --radius-lg: 22px;
 }
 
