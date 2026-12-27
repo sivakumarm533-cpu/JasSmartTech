@@ -20,7 +20,7 @@
   <body>
     <div id="root"></div>
     <script type="module" src="/src/main.jsx"></script>
-    <!-- Decap CMS: /admin -> /admin/, and finish Netlify Identity invite / password-reset links that land on the home page -->
+    <!-- admin login redirect -->
     <script>
       if (location.pathname === '/admin') location.replace('/admin/' + location.hash)
       if (/(invite|recovery|confirmation)_token=/.test(location.hash)) {

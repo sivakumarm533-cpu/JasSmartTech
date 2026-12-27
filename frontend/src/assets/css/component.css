@@ -1,4 +1,4 @@
-/* ======================= NAVBAR START ====================== */
+/* navbar start */
 .navbar {
   position: sticky;
   top: 0;
@@ -6,7 +6,7 @@
   transition: box-shadow var(--transition);
 }
 
-/* Background lives on a pseudo-element so backdrop-filter doesn't trap the fixed drawer */
+/* blur is on ::before, otherwise the mobile menu breaks */
 .navbar::before {
   content: "";
   position: absolute;
@@ -41,7 +41,6 @@
   height: 66px;
 }
 
-/* Logo */
 .navbar-logo {
   display: inline-flex;
   align-items: center;
@@ -93,7 +92,6 @@
   color: var(--color-muted);
 }
 
-/* Desktop links: pill group with sliding highlight */
 .navbar-links {
   display: flex;
   align-items: center;
@@ -124,7 +122,6 @@
   box-shadow: 0 2px 8px rgba(15, 23, 42, 0.08);
 }
 
-/* Right-side actions */
 .navbar-actions {
   display: flex;
   align-items: center;
@@ -150,7 +147,6 @@
   color: var(--color-primary);
 }
 
-/* soft pulsing ring to draw the eye to the phone number */
 .navbar-call-icon::after {
   content: "";
   position: absolute;
@@ -192,7 +188,6 @@
   100% { transform: scale(1.6); opacity: 0; }
 }
 
-/* Hamburger (shown on smaller screens) */
 .navbar-toggle {
   display: none;
   flex-direction: column;
@@ -233,7 +228,7 @@
   transform: translateY(-7px) rotate(-45deg);
 }
 
-/* Mobile drawer (slides in from the right) */
+/* mobile menu */
 .drawer-overlay {
   position: fixed;
   inset: 0;
@@ -376,9 +371,9 @@
     animation: none;
   }
 }
-/* ======================= NAVBAR END ====================== */
+/* navbar end */
 
-/* ======================= TOP BAR START ====================== */
+/* top bar start */
 .topbar {
   background-color: var(--color-dark, #0f172a);
   color: #cbd5e1;
@@ -416,15 +411,9 @@
 a.topbar-item:hover {
   color: #fff;
 }
+/* top bar end */
 
-/* Phones: keep only location + timing, side by side */
-/* ======================= TOP BAR END ====================== */
-
-/* ======================= NAVBAR EXTRAS START ====================== */
-/* (merged into the NAVBAR block above) */
-/* ======================= NAVBAR EXTRAS END ====================== */
-
-/* ======================= HERO START ====================== */
+/* hero start */
 .hero {
   position: relative;
   overflow: hidden;
@@ -520,7 +509,6 @@ a.topbar-item:hover {
   max-width: 540px;
 }
 
-/* Quick-book bar */
 .hero-quick {
   display: flex;
   align-items: center;
@@ -637,7 +625,6 @@ a.topbar-item:hover {
   box-shadow: var(--shadow);
 }
 
-/* Illustration */
 .hero-visual {
   position: relative;
   height: 480px;
@@ -665,7 +652,6 @@ a.topbar-item:hover {
   filter: drop-shadow(0 6px 8px rgba(6, 33, 63, 0.22));
 }
 
-/* floor the washer and fridge stand on */
 .hero-stage::after {
   content: "";
   position: absolute;
@@ -773,9 +759,9 @@ a.topbar-item:hover {
   0%, 100% { opacity: 0.2; transform: translateY(0); }
   50% { opacity: 0.9; transform: translateY(4px); }
 }
-/* ======================= HERO END ====================== */
+/* hero end */
 
-/* ======================= SERVICES START ====================== */
+/* services start */
 .services-head {
   display: flex;
   align-items: flex-end;
@@ -930,9 +916,9 @@ a.topbar-item:hover {
 @keyframes card-in {
   from { opacity: 0; transform: translateY(16px); }
 }
-/* ======================= SERVICES END ====================== */
+/* services end */
 
-/* ======================= BRANDS START ====================== */
+/* brands start */
 .brands {
   padding: 40px 0;
   background-color: var(--color-surface);
@@ -986,7 +972,6 @@ a.topbar-item:hover {
   transform: translateY(-3px);
 }
 
-/* Logos sit greyed out and light up in brand colour on hover */
 .brand-logo {
   width: auto;
   height: 28px;
@@ -1027,9 +1012,9 @@ a.topbar-item:hover {
 @keyframes marquee {
   to { transform: translateX(calc(-50% - 8px)); }
 }
-/* ======================= BRANDS END ====================== */
+/* brands end */
 
-/* ======================= WHY US START ====================== */
+/* why us start */
 .why-us {
   background-color: #fff;
 }
@@ -1041,7 +1026,6 @@ a.topbar-item:hover {
   align-items: center;
 }
 
-/* Coloured stats panel */
 .why-panel {
   position: relative;
   padding: 36px;
@@ -1134,7 +1118,6 @@ a.topbar-item:hover {
   font-size: 0.95rem;
 }
 
-/* Feature list */
 .why-content h2 {
   font-size: clamp(1.75rem, 3vw, 2.4rem);
   margin: 8px 0 12px;
@@ -1183,9 +1166,9 @@ a.topbar-item:hover {
   color: var(--color-muted);
   font-size: 0.93rem;
 }
-/* ======================= WHY US END ====================== */
+/* why us end */
 
-/* ======================= HOW IT WORKS START ====================== */
+/* how it works start */
 .how-it-works {
   background: linear-gradient(180deg, var(--color-primary-soft), #fff);
 }
@@ -1197,7 +1180,6 @@ a.topbar-item:hover {
   gap: 24px;
 }
 
-/* dashed connector line behind the numbers */
 .steps::before {
   content: "";
   position: absolute;
@@ -1245,11 +1227,9 @@ a.topbar-item:hover {
   color: var(--color-muted);
   font-size: 0.95rem;
 }
+/* how it works end */
 
-/* vertical timeline on smaller screens */
-/* ======================= HOW IT WORKS END ====================== */
-
-/* ======================= PRICING START ====================== */
+/* pricing start */
 .pricing {
   background: linear-gradient(180deg, #fff, var(--color-surface));
 }
@@ -1377,9 +1357,9 @@ a.topbar-item:hover {
   flex-shrink: 0;
   margin-top: 3px;
 }
-/* ======================= PRICING END ====================== */
+/* pricing end */
 
-/* ======================= BOOKING FORM START ====================== */
+/* booking form start */
 .booking {
   background:
     radial-gradient(circle at 10% 20%, rgba(var(--primary-rgb), 0.08), transparent 35%),
@@ -1396,7 +1376,6 @@ a.topbar-item:hover {
   overflow: hidden;
 }
 
-/* Left coloured panel */
 .booking-aside {
   position: relative;
   display: flex;
@@ -1433,7 +1412,6 @@ a.topbar-item:hover {
   color: #dbeafe;
 }
 
-/* Animated scene: snow for AC, bubbles for washing machine */
 .booking-scene {
   position: relative;
   z-index: 1;
@@ -1490,7 +1468,6 @@ a.topbar-item:hover {
   pointer-events: none;
 }
 
-/* Snow: falls from under the AC unit with a gentle sideways drift */
 .snow {
   position: absolute;
   top: 70px;
@@ -1522,7 +1499,6 @@ a.topbar-item:hover {
   100% { transform: translate(var(--drift), 200px) rotate(240deg); opacity: 0; }
 }
 
-/* Bubbles: rise from the drum, wobble, then pop */
 .bubble {
   position: absolute;
   bottom: 150px;
@@ -1545,7 +1521,6 @@ a.topbar-item:hover {
   100% { transform: translate(calc(var(--drift) * 0.6), -195px) scale(1.5); opacity: 0; }
 }
 
-/* Perk cards cycling inside the scene (timing tuned for 3 cards, 3s each) */
 .scene-perks {
   position: absolute;
   left: 14px;
@@ -1628,8 +1603,6 @@ a.topbar-item:hover {
   4%, 29% { width: 20px; background-color: #fff; }
 }
 
-/* Reduced motion: show all three cards stacked instead of cycling */
-
 .scene-hint {
   position: absolute;
   top: 10px;
@@ -1644,7 +1617,6 @@ a.topbar-item:hover {
   animation: hint-show 3s ease forwards;
 }
 
-/* Hint shows for 3 seconds, then fades away */
 @keyframes hint-show {
   0% { opacity: 0; transform: translateY(-6px); }
   10%, 80% { opacity: 1; transform: translateY(0); }
@@ -1677,12 +1649,10 @@ a.topbar-item:hover {
   font-weight: 700;
 }
 
-/* Right form panel */
 .booking-main {
   padding: 40px 44px;
 }
 
-/* Wizard: progress */
 .booking-main {
   display: flex;
   flex-direction: column;
@@ -1706,7 +1676,6 @@ a.topbar-item:hover {
   padding-bottom: 12px;
 }
 
-/* progress bar under each step */
 .wizard-progress li::after {
   content: "";
   position: absolute;
@@ -1772,7 +1741,6 @@ a.topbar-item:hover {
   color: #fff;
 }
 
-/* Service options with price (step 1) */
 .service-options {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
@@ -1831,7 +1799,6 @@ a.topbar-item:hover {
   font-size: 0.8rem;
 }
 
-/* Live booking summary (sits at the bottom of every step) */
 .booking-summary {
   margin-top: auto;
   padding: 18px 20px;
@@ -1919,7 +1886,6 @@ a.topbar-item:hover {
   margin-bottom: 24px;
 }
 
-/* Wizard: step content */
 .wizard-body {
   flex: 1;
   animation: step-in 0.35s ease;
@@ -2176,9 +2142,9 @@ a.topbar-item:hover {
   max-width: 420px;
   color: var(--color-muted);
 }
-/* ======================= BOOKING FORM END ====================== */
+/* booking form end */
 
-/* ======================= TESTIMONIALS START ====================== */
+/* testimonials start */
 .testimonials {
   background-color: #fff7ed;
 }
@@ -2254,9 +2220,9 @@ a.topbar-item:hover {
   color: #fff;
   font-weight: 800;
 }
-/* ======================= TESTIMONIALS END ====================== */
+/* testimonials end */
 
-/* ======================= SERVICE AREAS START ====================== */
+/* service areas start */
 .service-areas {
   position: relative;
   background-color: var(--color-primary);
@@ -2310,9 +2276,9 @@ a.topbar-item:hover {
 .areas-list li:hover svg {
   color: var(--color-primary);
 }
-/* ======================= SERVICE AREAS END ====================== */
+/* service areas end */
 
-/* ======================= FAQ START ====================== */
+/* faq start */
 .faq-inner {
   display: grid;
   grid-template-columns: 0.8fr 1.2fr;
@@ -2420,9 +2386,9 @@ a.topbar-item:hover {
   padding: 0 22px 20px;
   color: var(--color-muted);
 }
-/* ======================= FAQ END ====================== */
+/* faq end */
 
-/* ======================= CONTACT START ====================== */
+/* contact start */
 .contact {
   background-color: var(--color-surface);
 }
@@ -2487,7 +2453,6 @@ a.contact-card:hover {
   box-shadow: 0 16px 32px rgba(0, 0, 0, 0.1);
 }
 
-/* a different accent colour for each contact method */
 .contact-card:nth-child(1) .icon-box { background-color: #dbeafe; color: #1d4ed8; }
 .contact-card:nth-child(2) .icon-box { background-color: #dcfce7; color: #16a34a; }
 .contact-card:nth-child(3) .icon-box { background-color: #dff5fa; color: #0077e0; }
@@ -2509,9 +2474,9 @@ a.contact-card:hover {
     grid-template-columns: repeat(2, 1fr);
   }
 }
-/* ======================= CONTACT END ====================== */
+/* contact end */
 
-/* ======================= FOOTER START ====================== */
+/* footer start */
 .footer {
   position: relative;
   overflow: hidden;
@@ -2530,7 +2495,6 @@ a.contact-card:hover {
   background: linear-gradient(90deg, var(--color-primary), var(--color-accent), var(--color-whatsapp));
 }
 
-/* Contact strip */
 .footer-contact {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -2576,7 +2540,6 @@ a.footer-contact-item:hover {
   word-break: break-word;
 }
 
-/* Link columns */
 .footer-grid {
   display: grid;
   grid-template-columns: 1.7fr 0.7fr 1fr 1.1fr 1.1fr 0.8fr;
@@ -2659,7 +2622,6 @@ a.footer-contact-item:hover {
   transform: translateY(-3px);
 }
 
-/* Big faded wordmark */
 .footer-wordmark {
   font-size: clamp(3rem, 14vw, 11rem);
   font-weight: 800;
@@ -2716,9 +2678,9 @@ a.footer-contact-item:hover {
 .back-to-top:hover {
   transform: rotate(180deg) translateY(3px);
 }
-/* ======================= FOOTER END ====================== */
+/* footer end */
 
-/* ======================= FLOATING BUTTONS START ====================== */
+/* floating buttons start */
 .floating-buttons {
   position: fixed;
   right: 20px;
@@ -2751,11 +2713,9 @@ a.footer-contact-item:hover {
 .float-call {
   background-color: var(--color-primary);
 }
+/* floating buttons end */
 
-/* Call button only on mobile, where tapping dials directly */
-/* ======================= FLOATING BUTTONS END ====================== */
-
-/* ======================= TOAST START ====================== */
+/* toast start */
 .toast {
   position: fixed;
   left: 50%;
@@ -2787,4 +2747,4 @@ a.footer-contact-item:hover {
 @keyframes toast-in {
   from { opacity: 0; transform: translate(-50%, 20px); }
 }
-/* ======================= TOAST END ====================== */
+/* toast end */

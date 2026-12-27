@@ -1,10 +1,5 @@
-/* ======================= MODERN LAYER START ======================
-   Visual refresh on top of component.css: gradients, glass, softer
-   shadows, display typography and scroll-reveal motion. Layout rules
-   stay in component.css / responsive.css.
-================================================================== */
+/* new look, loads after component.css */
 
-/* ---------- Base ---------- */
 body {
   background-color: var(--color-bg);
   text-rendering: optimizeLegibility;
@@ -42,7 +37,7 @@ html {
   background: rgba(var(--primary-rgb), 0.4) padding-box;
 }
 
-/* ---------- Buttons ---------- */
+/* buttons */
 .btn {
   position: relative;
   overflow: hidden;
@@ -53,7 +48,6 @@ html {
   transition: transform var(--transition), box-shadow var(--transition), background-color var(--transition), color var(--transition);
 }
 
-/* light sweep on hover */
 .btn::after {
   content: "";
   position: absolute;
@@ -135,7 +129,7 @@ html {
   border-radius: 999px;
 }
 
-/* ---------- Section heads ---------- */
+/* section titles */
 .section-tag {
   display: inline-flex;
   align-items: center;
@@ -184,7 +178,6 @@ html {
   background: linear-gradient(135deg, rgba(var(--primary-rgb), 0.12), rgba(0, 163, 255, 0.12));
 }
 
-/* ---------- Top bar ---------- */
 .topbar {
   background: var(--color-dark);
   border-bottom: 1px solid rgba(255, 255, 255, 0.06);
@@ -194,7 +187,7 @@ html {
   color: #7cc7ff;
 }
 
-/* ---------- Navbar (glass) ---------- */
+/* navbar */
 .navbar::before {
   background-color: rgba(255, 255, 255, 0.72);
   backdrop-filter: saturate(180%) blur(18px);
@@ -239,9 +232,8 @@ html {
   background: var(--gradient-primary);
 }
 
-/* ---------- Hero ---------- */
+/* hero */
 .hero {
-  /* the services section below is white too, so half the usual gap is enough */
   padding: 56px 0 calc(var(--section-space) / 2);
   background:
     linear-gradient(to top, #fff, transparent 35%),
@@ -274,7 +266,7 @@ html {
   animation: word-underline 9s var(--ease) infinite;
 }
 
-/* each word and its appliance take a 3s turn */
+/* 3s for each appliance */
 .hero-ac,
 .hero-wm,
 .hero-fridge {
@@ -360,7 +352,7 @@ html {
   border-radius: 12px;
 }
 
-/* ---------- Services ---------- */
+/* services */
 .tabs {
   border-radius: 999px;
   background-color: rgba(246, 247, 251, 0.8);
@@ -390,7 +382,7 @@ html {
   background: linear-gradient(135deg, rgba(var(--primary-rgb), 0.12), rgba(0, 163, 255, 0.12));
 }
 
-/* ---------- Brands ---------- */
+/* brands */
 .brands {
   background: linear-gradient(180deg, #fff, var(--color-surface));
   border-block-color: rgba(15, 23, 42, 0.05);
@@ -401,7 +393,7 @@ html {
   border-color: rgba(15, 23, 42, 0.06);
 }
 
-/* ---------- Why us ---------- */
+/* why us */
 .why-panel {
   border-radius: 36px;
   background:
@@ -449,7 +441,7 @@ html {
   background: var(--gradient-primary);
 }
 
-/* ---------- How it works ---------- */
+/* how it works */
 .how-it-works {
   background:
     radial-gradient(50% 60% at 50% 0%, rgba(var(--primary-rgb), 0.08), transparent 70%),
@@ -478,7 +470,7 @@ html {
   transition: background var(--transition), color var(--transition), transform var(--transition), box-shadow var(--transition);
 }
 
-/* ---------- Pricing ---------- */
+/* pricing */
 .pricing {
   background: #fff;
 }
@@ -508,7 +500,6 @@ html {
   box-shadow: var(--shadow-lg);
 }
 
-/* gradient border on the popular plan */
 .amc-card.popular {
   border: 2px solid transparent;
   background:
@@ -531,7 +522,7 @@ html {
   color: var(--color-primary);
 }
 
-/* ---------- Booking ---------- */
+/* booking */
 .booking-aside {
   background:
     radial-gradient(80% 60% at 100% 0%, rgba(56, 200, 255, 0.5), transparent 60%),
@@ -552,7 +543,7 @@ html {
   transition: border-color var(--transition), box-shadow var(--transition), background-color var(--transition);
 }
 
-/* ---------- Testimonials ---------- */
+/* testimonials */
 .testimonials {
   background: #fff;
 }
@@ -581,7 +572,7 @@ html {
   background: var(--gradient-accent);
 }
 
-/* ---------- Service areas ---------- */
+/* service areas */
 .service-areas {
   background-color: #0a37cc;
   background-image:
@@ -600,7 +591,7 @@ html {
   transform: translateY(-2px);
 }
 
-/* ---------- FAQ ---------- */
+/* faq */
 .faq-help {
   border: 1px solid rgba(15, 23, 42, 0.06);
   border-left: none;
@@ -623,7 +614,7 @@ html {
   border-radius: 50%;
 }
 
-/* ---------- Contact ---------- */
+/* contact */
 .contact-cta {
   position: relative;
   overflow: hidden;
@@ -644,7 +635,7 @@ a.contact-card:hover {
   box-shadow: var(--shadow-lg);
 }
 
-/* ---------- Footer ---------- */
+/* footer */
 .footer {
   isolation: isolate;
   background:
@@ -729,13 +720,12 @@ a.contact-card:hover {
   }
 }
 
-/* the brand gradient is too dark on the navy footer */
 .footer .logo-name span {
   background: none;
   color: #7cc7ff;
 }
 
-/* ---------- Floating + toast ---------- */
+/* floating buttons */
 .float-btn span {
   display: none;
 }
@@ -761,7 +751,7 @@ a.contact-card:hover {
   backdrop-filter: blur(12px);
 }
 
-/* ---------- Scroll reveal (classes added by useReveal) ---------- */
+/* scroll animation, see useReveal.js */
 .reveal {
   opacity: 0;
   translate: 0 28px;
@@ -776,7 +766,6 @@ a.contact-card:hover {
   translate: none;
 }
 
-/* ---------- Keyframes ---------- */
 @keyframes blob {
   0%, 100% { transform: translate(0, 0) scale(1); }
   50% { transform: translate(-30px, 20px) scale(1.08); }
@@ -797,15 +786,11 @@ a.contact-card:hover {
     display: none;
   }
 }
-/* ======================= MODERN LAYER END ====================== */
 
-/* ---------- Small fixes ---------- */
-/* contact icons keep their own per-method tint (no gradient overlay) */
 .contact-card .icon-box {
   background-image: none;
 }
 
-/* ---------- Floating back-to-top (mobile only, see responsive.css) ---------- */
 .float-top {
   display: none;
   border: 1px solid rgba(var(--primary-rgb), 0.18);
@@ -830,10 +815,9 @@ a.contact-card:hover {
   transform: rotate(180deg) translateY(2px);
 }
 
-/* ---------- Floating Call / WhatsApp: attention animations ---------- */
+/* call and whatsapp animation */
 .float-call,
 .float-whatsapp {
-  /* pop in on page load, staggered (backwards fill so hover can still scale) */
   animation:
     float-pop 0.6s var(--ease) backwards,
     var(--pulse-name) 2.4s ease-out 1s infinite;
@@ -849,13 +833,11 @@ a.contact-card:hover {
   animation-delay: 0.45s, 2.2s;
 }
 
-/* phone icon "rings" with a short shake every few seconds */
 .float-call svg {
   animation: phone-ring 3.2s ease-in-out 1.5s infinite;
   transform-origin: 50% 50%;
 }
 
-/* WhatsApp icon gives a gentle bounce, out of step with the call shake */
 .float-whatsapp svg {
   animation: wa-bounce 3.2s ease-in-out 3.1s infinite;
 }
@@ -870,7 +852,6 @@ a.contact-card:hover {
   animation-play-state: paused;
 }
 
-/* Call and WhatsApp buttons: the icons take turns, one light sweep in the hero */
 .btn-accent svg {
   animation: phone-ring 4s ease-in-out 1s infinite;
 }
@@ -896,7 +877,6 @@ a.contact-card:hover {
   transition-duration: 0.1s;
 }
 
-/* service cards: only on hover, so a full grid stays calm */
 .service-call:hover svg {
   animation: phone-ring 2s ease-in-out;
 }
